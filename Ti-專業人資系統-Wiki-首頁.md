@@ -20,4 +20,8 @@ Project owner: PigeonShogi
 ### 解析csv檔
 **相依套件：csv-parse**<br>
 **相關程式碼：tools/csv-parser.js**<br>
-本專案為考勤系統，因此程式需能分辨哪天是平日或假日。為達此目的，<br>先從[「政府資料開放平臺 - 中華民國政府行政機關辦公日曆表」](https://data.gov.tw/dataset/14718)取得行事曆csv檔，<br>然後透過 Node.js 的 file system 及套件 csv-parse解析csv檔，<br>並基於解析結果編寫建立資料庫種子檔所需之檔案。
+本專案為考勤系統，因此程式需能分辨哪天是平日或假日，我採用的解決方案是在資料庫中建立 Holidays 資料表，<br>每當需要判定是否為假日時，就讓程式參考 Holidays 資料表。<br>為達上述目的，先從[「政府資料開放平臺 - 中華民國政府行政機關辦公日曆表」](https://data.gov.tw/dataset/14718)取得行事曆csv檔，<br>然後透過 Node.js 的 file system 及套件 csv-parse解析csv檔，<br>並基於解析結果編寫建立資料庫種子檔所需之檔案。
+### 產生加密二維碼
+**相依套件：bcryptjs, qrcode**<br>
+**相關程式碼：tools/qr-code.js**<br>
+本專案假設使用情境：使用公司的固定IP或藉由VPN使用公司指定IP的員工才可透過二維碼上下班打卡。
