@@ -12,8 +12,10 @@ Project owner: PigeonShogi
 ### 跨來源資源共用設定
 **相依套件：cors**<br>
 本專案利用套件cors處理跨域存取問題，origin僅加入本地來源及前端伺服器為白名單，確保較高的安全性。
-### cron 自動化排程
-**相依套件：cron**<br>
-**相關程式碼：tools/schedule.js**<br>
+### 電子郵件自動化通知排程
+**相依套件：cron, nodemailer**<br>
+**相關程式碼：tools/schedule.js, tools/mailer.js**<br>
 本專案假設使用情境為系統於每日凌晨五點檢查前一日的出勤狀況。若有員工未曾打卡，則自動在資料庫內建立「無打卡記錄」。<br>
-
+出勤狀況檢查完畢後，藉由套件nodemailer向特定人員發出電子郵件，通知其注意昨日是否有異常出勤狀況。
+### csv檔轉為js檔
+**相依套件：csv-parse**<br>
