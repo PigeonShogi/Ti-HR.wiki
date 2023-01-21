@@ -17,7 +17,7 @@ Project owner: PigeonShogi
 **相關程式碼：tools/schedule.js, tools/mailer.js**<br>
 本專案假設使用情境為系統於每日凌晨五點檢查前一日的出勤狀況。<br>若有員工未曾打卡，則自動在資料庫內建立「無打卡記錄」。<br>
 出勤狀況檢查完畢後，藉由套件nodemailer向特定人員發出電子郵件，通知其注意昨日是否有異常出勤狀況。
-### csv檔轉為js檔
+### 解析csv檔
 **相依套件：csv-parse**<br>
 **相關程式碼：tools/csv-parser.js**<br>
 本專案為考勤系統，因此程式需能分辨哪天是平日或假日。為達此目的，<br>先從[「政府資料開放平臺 - 中華民國政府行政機關辦公日曆表」](https://data.gov.tw/dataset/14718)取得行事曆csv檔，<br>然後透過 Node.js 的 file system 及套件 csv-parse解析csv檔，<br>並基於解析結果編寫建立資料庫種子檔所需之檔案。
